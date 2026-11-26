@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ETFC Fan Zone 🥊
 
-## Getting Started
+The mobile-first fan platform for the **Ethiopian Top Fight Championship**. Fans
+predict fight winners, earn points, and climb the leaderboard — a 100% legal way
+to capture the excitement of betting without any real-money gambling.
 
-First, run the development server:
+> **Why this instead of a betting site?** Real-money sports betting is currently
+> banned in Ethiopia (all licenses revoked Dec 2025). This free prediction game
+> builds the audience now, so you're ready the day a legal framework returns.
+
+## What's inside
+
+- **Home** — next fight night, live countdown, main-event preview, full card
+- **Predict** — tap a fighter to pick the winner; picks lock when the event starts
+- **Leaderboard** — real rankings, 10 points per correct prediction
+- **Fighters** — roster with records and profiles
+- **Accounts** — phone + password sign-up / login (mobile-friendly)
+- **Admin panel** — add fighters, create events/fights, enter results (auto-scores)
+
+## Tech
+
+Next.js 16 · TypeScript · Tailwind · Prisma + SQLite · JWT cookie auth (bcrypt).
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run db:reset   # creates the database + demo data
+npm run dev        # open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Demo logins
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Role  | Phone        | Password    |
+| ----- | ------------ | ----------- |
+| Admin | `0900000000` | `admin1234` |
+| Fan   | `0911111111` | `fan1234`   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+(Or just tap **Sign up** to make a fresh fan account.)
 
-## Learn More
+## How the game works
 
-To learn more about Next.js, take a look at the following resources:
+1. Admin creates a fight night and adds fights (in the Admin panel).
+2. Fans open **Predict** and tap the fighter they think will win.
+3. After each fight, the admin taps the winner — correct predictors get **+10 pts**.
+4. The **Leaderboard** updates instantly.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Going live later
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Swap SQLite for a hosted Postgres (e.g. Neon/Supabase) via `DATABASE_URL`.
+- Deploy to Vercel. Set `AUTH_SECRET` to a long random string in production.
+- Add phone (SMS/OTP) verification when you're ready to scale.

@@ -1,0 +1,94 @@
+// ETFC Fan Zone — database schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  picks        Pick[]
+}
+
+model Fighter {
+  id         String   @id @default(cuid())
+  name       String
+  nickname   String?
+  wins       Int      @default(0)
+  losses     Int      @default(0)
+  draws      Int      @default(0)
+  weightClass String?
+  discipline String?
+  photoUrl   String?
+  bio        String?
+  createdAt  DateTime @default(now())
+
+  fightsAsA  Fight[]  @relation("FighterA")
+  fightsAsB  Fight[]  @relation("FighterB")
+  wonFights  Fight[]  @relation("Winner")
+  pickedIn   Pick[]
+}
+
+model Event {
+  id        String      @id @default(cuid())
+  name      String
+  date      DateTime
+  location  String?
+  status    EventStatus @default(UPCOMING)
+  createdAt DateTime    @default(now())
+  fights    Fight[]
+}
+
+model Fight {
+  id          String      @id @default(cuid())
+  event       Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId     String
+  fighterA    Fighter     @relation("FighterA", fields: [fighterAId], references: [id])
+  fighterAId  String
+  fighterB    Fighter     @relation("FighterB", fields: [fighterBId], references: [id])
+  fighterBId  String
+  discipline  String?
+  order       Int         @default(0)
+  status      FightStatus @default(SCHEDULED)
+  winner      Fighter?    @relation("Winner", fields: [winnerId], references: [id])
+  winnerId    String?
+  picks       Pick[]
+}
+
+model Pick {
+  id                String   @id @default(cuid())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId            String
+  fight             Fight    @relation(fields: [fightId], references: [id], onDelete: Cascade)
+  fightId           String
+  predictedWinner   Fighter  @relation(fields: [predictedWinnerId], references: [id])
+  predictedWinnerId String
+  points            Int      @default(0)
+  createdAt         DateTime @default(now())
+
+  @@unique([userId, fightId])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum EventStatus {
+  UPCOMING
+  LIVE
+  FINISHED
+}
+
+enum FightStatus {
+  SCHEDULED
+  FINISHED
+}

@@ -33,6 +33,16 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# clone-ui skill internals + local dev logs
+/.clone-ui
+/.clone-ui/
+dev.log
+dev-clone.log
+
+# local sqlite dev database (regenerated via `npm run seed`)
+*.db
+*.db-journal
+
 # vercel
 .vercel
 

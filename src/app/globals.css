@@ -1,26 +1,231 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0a0a;
+  --ink: #0a0a0a;
+  --dark: #121212;
+  --card: #171717;
+  --card-2: #1f1f1f;
+  --surface: #121212;
+  --surface-2: #1b1b1b;
+  --border: #2a2a2a;
+  --line: #2a2a2a;
+  --text: #ffffff;
+  --muted: #b5b5b5;
+  --red: #c8000a;
+  --fight: #c8000a;
+  --red-bright: #ff2d37;
+  --red-dark: #9a0008;
+  --gold: #ffb800;
+  --gold-soft: #ffb8001f;
+  --green: #22c55e;
+  --success: #22c55e;
+  --info: #38bdf8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-dark: var(--dark);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-red: var(--red);
+  --color-fight: var(--fight);
+  --color-red-bright: var(--red-bright);
+  --color-gold: var(--gold);
+  --color-green: var(--green);
+  --color-success: var(--success);
+  --color-info: var(--info);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+.display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: 0.005em;
+  font-weight: 400;
+}
+.condensed {
+  font-family: var(--font-condensed), var(--font-display), sans-serif;
+  letter-spacing: 0.02em;
+}
+/* Gold highlight for a word inside a heading */
+.accent-gold {
+  color: var(--gold);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Border-based pulse ring (no shadows) */
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--red);
+  animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Cinematic hero background — layered gradients, no images needed */
+.hero-bg {
+  background:
+    radial-gradient(60% 80% at 50% 0%, rgba(225, 29, 42, 0.28), transparent 60%),
+    radial-gradient(40% 50% at 85% 20%, rgba(245, 179, 1, 0.1), transparent 60%),
+    linear-gradient(180deg, #16060a 0%, var(--bg) 70%);
+}
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(70% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
+  color: transparent;
+}
+
+/* ===== ETFC site layout helpers ===== */
+.etfc-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+.section {
+  padding-block: 3.5rem;
+}
+@media (min-width: 768px) {
+  .section {
+    padding-block: 5rem;
+  }
+}
+
+/* Section eyebrow label: red dash + gold uppercase text */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--fight);
+}
+
+/* Marquee band */
+.marquee {
+  display: flex;
+  white-space: nowrap;
+}
+.marquee__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  animation: marquee 34s linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Primary gold pill button */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--gold);
+  color: #0a0a0a;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.5rem;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.btn-gold:hover { filter: brightness(1.08); }
+.btn-gold:active { transform: scale(0.98); }
+
+/* Outline pill button */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.5rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Fighter / discipline card hover lift */
+.lift {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 184, 0, 0.45);
+}
+
+/* Diagonal hatch panel used behind matchups */
+.hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.03) 0,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  .live-dot::after { animation: none; }
 }
